@@ -181,6 +181,78 @@ button , label{
     }
 }
 
+/* ------------------ Header: trazo verde en los enlaces (hecho con IA, Claude) ------------------ */
+
+/* El enlace es la referencia del trazo; z-index 0 deja el trazo detrás del texto */
+.Header-li a {
+    position: relative;
+    z-index: 0;
+}
+/* Trazo verde detrás del texto, como el resaltado de los proyectos: empieza recogido */
+.Header-li a::after {
+    content: "";
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 0.35em;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .15s ease-in;
+}
+/* Página (o sección) actual: el trazo queda fijo */
+.Header-li a[aria-current]::after {
+    transform: scaleX(1);
+}
+/* Ratón: el trazo crece desde la izquierda y al salir se recoge hacia la derecha */
+@media (hover: hover) {
+    .Header-li a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+        transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+/* Teclado: el mismo trazo marca el enlace con el foco */
+.Header-li a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Movimiento reducido: el trazo aparece sin crecer */
+@media (prefers-reduced-motion: reduce) {
+    .Header-li a::after,
+    .Header-li a:hover::after,
+    .Header-li a:focus-visible::after {
+        transition: none;
+    }
+}
+
+/* ------------------ Foco visible: anillo verde y negro (hecho con IA, Claude) ------------------ */
+/* Solo aparece al navegar con el teclado. El negro se ve sobre fondo claro y el verde sobre fondo oscuro */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: .125rem solid var(--color-primary);
+    outline-offset: .125rem;
+    box-shadow: 0 0 0 .125rem var(--color-black);
+}
+/* El logo y el botón del menú ocupan todo el alto de la cabecera: el anillo rodea el dibujo de dentro para que no se corte arriba */
+.Header-logo:focus-visible,
+.Header-button:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+/* La cabecera siempre es clara: aquí basta el negro */
+.Header-logo:focus-visible .Header-img,
+.Header-button:focus-visible .Header-icon {
+    outline: .125rem solid var(--color-black);
+    outline-offset: .375rem;
+}
+
 /* ------------------ Subheader Style ------------------ */
 
 .Subheader {
@@ -858,6 +930,32 @@ button , label{
     line-height: 56px;
     color: #6B6B6F;
 }
+/* ------------------ Números de sección: se derriten al pasar el ratón por su cabecera (eje YEAR de Climate Crisis, hecho con IA, Claude) ------------------ */
+/* 1979 es la letra entera; 2026, el año del portfolio, la deja derretida pero legible. El ancho apenas cambia (unos px) */
+.Summary-number,
+.Challenge-number,
+.Documentation-number,
+.Solution-number {
+    font-variation-settings: "YEAR" 1979;
+    transition: font-variation-settings .5s ease-out;
+}
+@media (hover: hover) {
+    .Summary-header:hover .Summary-number,
+    .Challenge-header:hover .Challenge-number,
+    .Documentation-header:hover .Documentation-number,
+    .Solution-index:hover .Solution-number {
+        font-variation-settings: "YEAR" 2026;
+        transition: font-variation-settings .8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .Summary-number,
+    .Challenge-number,
+    .Documentation-number,
+    .Solution-number {
+        transition: none;
+    }
+}
 .Solution-title {
     display: flex;
     gap: .625rem;
@@ -1126,6 +1224,27 @@ button , label{
     height: 9.27344px;
 }
 
+/* ------------------ Siguiente proyecto: la flecha gira como en las tarjetas (hecho con IA, Claude) ------------------ */
+.NextProject-arrow img {
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+    .NextProject-card:hover .NextProject-arrow img {
+        transform: rotate(45deg);
+    }
+}
+.NextProject-card:focus-visible .NextProject-arrow img {
+    transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+    .NextProject-arrow img {
+        transition: none;
+    }
+    .NextProject-card:hover .NextProject-img {
+        transform: none;
+    }
+}
+
 @media (max-width: 768px) {
     .NextProject {
         padding: 2rem 0 0;
@@ -1236,16 +1355,24 @@ picture {
 
     width: 100%;
     display: flex;
+    /* Si las muestras no caben en una fila, bajan a la siguiente (hecho con IA, Claude) */
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 .Palette-color {
     flex: 1 1 0;
-    height: 6rem;
-    padding: 0.5rem;
+    /* Más bajas para que dos filas quepan en la tarjeta de 220px (hecho con IA, Claude) */
+    height: 4.5rem;
+    /* Menos relleno para que dos muestras quepan por fila en tarjetas estrechas (hecho con IA, Claude) */
+    padding: 0.375rem;
     border-radius: 0.75rem;
 
     display: flex;
     align-items: flex-end;
+}
+/* Con 4 colores, dos por fila (2×2) para que no quede uno suelto (hecho con IA, Claude) */
+.Palette:has(.Palette-color:nth-child(4)) .Palette-color {
+    flex-basis: calc(50% - 0.25rem);
 }
 .Palette-color--corporativo {
     background-color: var(--palette-corporativo);
@@ -1261,9 +1388,11 @@ picture {
     border: 0.0625rem solid rgba(30, 30, 30, 0.15);
 }
 .Palette-hex {
-    font-size: 0.75rem;
+    /* Mínimo 14px para que se lea bien (hecho con IA, Claude) */
+    font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
+    /* Sin espaciado extra: a 14px el código ya no cabría (hecho con IA, Claude) */
+    letter-spacing: 0;
 }
 
 /* Capturas de pantalla dentro de la documentación: llenan la tarjeta (hecho con IA, Claude) */
@@ -1288,7 +1417,8 @@ picture {
 }
 .Specimen-name {
     margin-top: 1rem;
-    font-size: 0.75rem;
+    /* Mínimo 14px para que se lea bien (hecho con IA, Claude) */
+    font-size: 0.875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }

@@ -1,15 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+<!-- Idioma de la página: español (hecho con IA, Claude) -->
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diseño web portfolio | Alejandro Rodríguez</title>
+    <!-- Meta para buscadores y para la vista previa al compartir el enlace (hecho con IA, Claude) -->
+    <meta name="description" content="Cómo diseñé y programé este portfolio desde cero en HTML, CSS y JavaScript nativo: sistema visual, tipografías, paleta, plantilla de proyecto y formulario.">
+    <meta name="author" content="Alejandro Rodríguez">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Alejandro Rodríguez · Portfolio">
+    <meta property="og:title" content="Diseño web portfolio | Alejandro Rodríguez">
+    <meta property="og:description" content="Cómo diseñé y programé este portfolio desde cero en HTML, CSS y JavaScript nativo: sistema visual, tipografías, paleta, plantilla de proyecto y formulario.">
+    <meta property="og:url" content="https://alexrzmz.github.io/Portfolio/diseno-web-portfolio.html">
+    <meta property="og:image" content="https://alexrzmz.github.io/Portfolio/img/proyectos/portfolio-vista-previa.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Página de inicio del portfolio de Alejandro Rodríguez">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/proyecto.css">
     <script src="js/menu.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Climate Crisis con el eje YEAR completo (1979-2050) para que las letras se derritan al pasar el ratón (hecho con IA, Claude) -->
+    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979..2050&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 
 </head>
 
@@ -33,9 +49,10 @@
             </svg>
         </button>
         <nav class="Header-nav">
+            <!-- aria-current marca la sección actual (Proyectos) en el menú (hecho con IA, Claude) -->
             <ul class="Header-ul">
                 <li class="Header-li Header-li--Home"><a href="index.html" title="Ir a la página de inicio">INICIO</a></li>
-                <li class="Header-li Header-li--Proyectos"><a href="proyectos.html" title="Ver todos los proyectos">PROYECTOS</a></li>
+                <li class="Header-li Header-li--Proyectos"><a aria-current="true" href="proyectos.html" title="Ver todos los proyectos">PROYECTOS</a></li>
                 <li class="Header-li Header-li--Sobremi"><a href="sobremi.html" title="Conocer más sobre Alejandro Rodríguez">SOBRE MÍ</a></li>
                 <li class="Header-li Header-li--Contacto"><a href="contacto.html" title="Ir a la página de contacto">CONTACTO</a></li>
             </ul>

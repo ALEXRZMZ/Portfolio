@@ -182,6 +182,78 @@ button , label{
     }
 }
 
+/* ------------------ Header: trazo verde en los enlaces (hecho con IA, Claude) ------------------ */
+
+/* El enlace es la referencia del trazo; z-index 0 deja el trazo detrás del texto */
+.Header-li a {
+    position: relative;
+    z-index: 0;
+}
+/* Trazo verde detrás del texto, como el resaltado de los proyectos: empieza recogido */
+.Header-li a::after {
+    content: "";
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 0.35em;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .15s ease-in;
+}
+/* Página (o sección) actual: el trazo queda fijo */
+.Header-li a[aria-current]::after {
+    transform: scaleX(1);
+}
+/* Ratón: el trazo crece desde la izquierda y al salir se recoge hacia la derecha */
+@media (hover: hover) {
+    .Header-li a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+        transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+/* Teclado: el mismo trazo marca el enlace con el foco */
+.Header-li a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Movimiento reducido: el trazo aparece sin crecer */
+@media (prefers-reduced-motion: reduce) {
+    .Header-li a::after,
+    .Header-li a:hover::after,
+    .Header-li a:focus-visible::after {
+        transition: none;
+    }
+}
+
+/* ------------------ Foco visible: anillo verde y negro (hecho con IA, Claude) ------------------ */
+/* Solo aparece al navegar con el teclado. El negro se ve sobre fondo claro y el verde sobre fondo oscuro */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: .125rem solid var(--color-primary);
+    outline-offset: .125rem;
+    box-shadow: 0 0 0 .125rem var(--color-black);
+}
+/* El logo y el botón del menú ocupan todo el alto de la cabecera: el anillo rodea el dibujo de dentro para que no se corte arriba */
+.Header-logo:focus-visible,
+.Header-button:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+/* La cabecera siempre es clara: aquí basta el negro */
+.Header-logo:focus-visible .Header-img,
+.Header-button:focus-visible .Header-icon {
+    outline: .125rem solid var(--color-black);
+    outline-offset: .375rem;
+}
+
 /* ------------------ Subheader Style ------------------ */
 
 .Subheader {
@@ -291,6 +363,26 @@ button , label{
     font-size: 5rem;
 
     color: var(--color-primary);
+}
+/* ------------------ Hero: "Alex." se derrite al pasar el ratón (eje YEAR de Climate Crisis, hecho con IA, Claude) ------------------ */
+/* 1979 es la letra entera; 2026, el año del portfolio, la deja derretida pero legible. El ancho apenas cambia (unos px) */
+.Hero-h1--name,
+.Hero-square {
+    font-variation-settings: "YEAR" 1979;
+    transition: font-variation-settings .5s ease-out;
+}
+@media (hover: hover) {
+    .Hero-h1--name:hover,
+    .Hero-h1--name:hover + .Hero-square {
+        font-variation-settings: "YEAR" 2026;
+        transition: font-variation-settings .8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .Hero-h1--name,
+    .Hero-square {
+        transition: none;
+    }
 }
 .Hero-h1--role {
     font-family: 'Outfit', sans-serif;
@@ -596,6 +688,102 @@ button , label{
 
     color: var(--color-black);
 }
+
+/* ------------------ Tarjetas: respuesta al ratón y al teclado (hecho con IA, Claude) ------------------ */
+
+/* La imagen se acerca con el mismo ritmo que "Siguiente proyecto" */
+.Card-img {
+    transition: transform .6s ease;
+}
+/* La flecha gira para apuntar hacia el proyecto */
+.Title-arrow {
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Solo con ratón, para que en el móvil no se quede activa al tocar */
+@media (hover: hover) {
+    .Projects-Card:hover .Card-img {
+        transform: scale(1.04);
+    }
+    .Projects-Card:hover .Title-arrow {
+        transform: rotate(45deg);
+    }
+}
+/* Con el teclado, la tarjeta con el foco reacciona igual */
+.Projects-Card:focus-visible .Card-img {
+    transform: scale(1.04);
+}
+.Projects-Card:focus-visible .Title-arrow {
+    transform: rotate(45deg);
+}
+/* Movimiento reducido: sin acercamiento; la flecha gira sin animación */
+@media (prefers-reduced-motion: reduce) {
+    .Card-img,
+    .Projects-Card:hover .Card-img,
+    .Projects-Card:focus-visible .Card-img {
+        transform: none;
+        transition: none;
+    }
+    .Title-arrow {
+        transition: none;
+    }
+}
+
+/* ------------------ Tarjetas: los chips aparecen al pasar el ratón (hecho con IA, Claude) ------------------ */
+/* Solo con ratón y sin movimiento reducido; en móvil y con movimiento reducido los chips se ven siempre */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* La fila de los chips (y su hueco) empieza con altura 0: en la tarjeta solo se ve el título */
+    .Card-info {
+        display: grid;
+        grid-template-rows: auto 0fr;
+        row-gap: 0;
+        transition: grid-template-rows .2s ease-in, row-gap .2s ease-in;
+    }
+    .Card-chips {
+        min-height: 0;
+        overflow: hidden;
+    }
+    /* Chips ocultos y un poco más abajo; al salir desaparecen todos a la vez */
+    .Card-chip {
+        opacity: 0;
+        transform: translateY(.75rem);
+        transition: opacity .15s ease-in, transform .15s ease-in;
+    }
+    /* Al pasar el ratón (o con el foco) la fila crece y empuja el título hacia arriba */
+    .Projects-Card:hover .Card-info,
+    .Projects-Card:focus-visible .Card-info {
+        grid-template-rows: auto 1fr;
+        row-gap: .5rem;
+        transition: grid-template-rows .35s cubic-bezier(0.16, 1, 0.3, 1), row-gap .35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Cada chip sube y pasa de opacidad 0 a 1 */
+    .Projects-Card:hover .Card-chip,
+    .Projects-Card:focus-visible .Card-chip {
+        opacity: 1;
+        transform: none;
+        transition: opacity .3s ease-out, transform .35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* De uno en uno: cada chip espera un poco más que el anterior */
+    .Projects-Card:hover .Card-chip:nth-child(1),
+    .Projects-Card:focus-visible .Card-chip:nth-child(1) {
+        transition-delay: .1s;
+    }
+    .Projects-Card:hover .Card-chip:nth-child(2),
+    .Projects-Card:focus-visible .Card-chip:nth-child(2) {
+        transition-delay: .17s;
+    }
+    .Projects-Card:hover .Card-chip:nth-child(3),
+    .Projects-Card:focus-visible .Card-chip:nth-child(3) {
+        transition-delay: .24s;
+    }
+    .Projects-Card:hover .Card-chip:nth-child(4),
+    .Projects-Card:focus-visible .Card-chip:nth-child(4) {
+        transition-delay: .31s;
+    }
+    .Projects-Card:hover .Card-chip:nth-child(n+5),
+    .Projects-Card:focus-visible .Card-chip:nth-child(n+5) {
+        transition-delay: .38s;
+    }
+}
 .Card-chips {
     display: flex;
     flex-flow: row wrap;
@@ -668,6 +856,20 @@ button , label{
     .Marquee-container {
         animation-play-state: paused;
     }
+}
+/* ------------------ Marquee: enlaza a contacto y se para al pasar el ratón (hecho con IA, Claude) ------------------ */
+@media (hover: hover) {
+    .Marquee:hover .Marquee-container {
+        animation-play-state: paused;
+    }
+}
+.Marquee:focus-visible .Marquee-container {
+    animation-play-state: paused;
+}
+/* Ocupa todo el ancho: el anillo de foco va por dentro para que se vean sus cuatro lados */
+.Marquee:focus-visible {
+    outline-offset: -.25rem;
+    box-shadow: none;
 }
 /* A 870px o menos se oculta el Marquee (hecho con IA, Claude Code) */
 @media (max-width: 870px) {
@@ -744,6 +946,45 @@ gap: clamp(2rem, 8vw, 8rem);
     text-decoration: underline;
     color: var(--color-white);
 }
+/* ------------------ Contacto: botón para copiar el email (hecho con IA, Claude) ------------------ */
+.Contact-mail {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+.Contact-mail .Contact-email {
+    width: auto;
+}
+.Contact-copy {
+    padding: .25rem .875rem;
+    border: .0625rem solid var(--color-white);
+    border-radius: var(--chip-border-radius);
+    background-color: transparent;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: .875rem;
+    color: var(--color-white);
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+@media (hover: hover) {
+    .Contact-copy:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+}
+/* Aviso de copiado: el botón se pone verde unos segundos */
+.Contact-copy.is-copied {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-black);
+}
+@media (prefers-reduced-motion: reduce) {
+    .Contact-copy {
+        transition: none;
+    }
+}
 .Contact-Button {
     width: fit-content;
     height: fit-content;
@@ -761,6 +1002,28 @@ gap: clamp(2rem, 8vw, 8rem);
     font-weight: 500;
     font-size: 1rem;
     color: var(--color-black);
+}
+
+/* ------------------ Botones: la flecha avanza un poco al pasar el ratón (hecho con IA, Claude) ------------------ */
+.Projects-Button .Button-icon svg,
+.Contact-Button .Button-icon svg {
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+    .Projects-Button:hover .Button-icon svg,
+    .Contact-Button:hover .Button-icon svg {
+        transform: translate(.125rem, -.125rem);
+    }
+}
+.Projects-Button:focus-visible .Button-icon svg,
+.Contact-Button:focus-visible .Button-icon svg {
+    transform: translate(.125rem, -.125rem);
+}
+@media (prefers-reduced-motion: reduce) {
+    .Projects-Button .Button-icon svg,
+    .Contact-Button .Button-icon svg {
+        transition: none;
+    }
 }
 .Contact-rrss {
     width: 100%;

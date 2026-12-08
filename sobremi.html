@@ -1,12 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+<!-- Idioma de la página: español (hecho con IA, Claude) -->
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre mí | Alejandro Rodríguez</title>
+    <!-- Meta para buscadores y para la vista previa al compartir el enlace (hecho con IA, Claude) -->
+    <meta name="description" content="Diseñador UX/UI y desarrollador frontend en Madrid. Vengo del diseño gráfico y creo que cada decisión visual tiene que contar algo. Conoce mi recorrido.">
+    <meta name="author" content="Alejandro Rodríguez">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Alejandro Rodríguez · Portfolio">
+    <meta property="og:title" content="Sobre mí | Alejandro Rodríguez">
+    <meta property="og:description" content="Diseñador UX/UI y desarrollador frontend en Madrid. Vengo del diseño gráfico y creo que cada decisión visual tiene que contar algo. Conoce mi recorrido.">
+    <meta property="og:url" content="https://alexrzmz.github.io/Portfolio/sobremi.html">
+    <!-- Imagen provisional: la captura de Inicio, hasta tener compartir-portfolio.jpg (hecho con IA, Claude) -->
+    <meta property="og:image" content="https://alexrzmz.github.io/Portfolio/img/proyectos/portfolio-vista-previa.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Página de inicio del portfolio de Alejandro Rodríguez">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/sobremi.css">
     <script src="js/menu.js" defer></script>
+    <!-- Botón para copiar el email (hecho con IA, Claude) -->
+    <script src="js/copiar-email.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
@@ -33,10 +51,11 @@
             </svg>
         </button>
         <nav class="Header-nav">
+            <!-- aria-current marca la página actual en el menú (hecho con IA, Claude) -->
             <ul class="Header-ul">
                 <li class="Header-li Header-li--Home"><a href="index.html" title="Ir a la página de inicio">INICIO</a></li>
                 <li class="Header-li Header-li--Proyectos"><a href="proyectos.html" title="Ver todos los proyectos">PROYECTOS</a></li>
-                <li class="Header-li Header-li--Sobremi"><a href="sobremi.html" title="Conocer más sobre Alejandro Rodríguez">SOBRE MÍ</a></li>
+                <li class="Header-li Header-li--Sobremi"><a aria-current="page" href="sobremi.html" title="Conocer más sobre Alejandro Rodríguez">SOBRE MÍ</a></li>
                 <li class="Header-li Header-li--Contacto"><a href="contacto.html" title="Ir a la página de contacto">CONTACTO</a></li>
             </ul>
         </nav>
@@ -180,7 +199,8 @@
 
     <!-- Estructura HTML Marquee -->
 
-    <div class="Marquee">
+    <!-- El marquee enlaza a contacto y se para al pasar el ratón; una de sus dos copias (la que solo sirve para el bucle) va con aria-hidden (hecho con IA, Claude) -->
+    <a class="Marquee" href="contacto.html" title="Ir a la página de contacto" aria-label="Hablemos: ir a la página de contacto">
         <div class="Marquee-container">
             <div class="Marquee-content">
 
@@ -203,7 +223,7 @@
                 </span>
             </div>
 
-            <div class="Marquee-content">
+            <div class="Marquee-content" aria-hidden="true">
                 <span>HABLEMOS</span>
 
                 <span>
@@ -226,7 +246,7 @@
 
         </div>
 
-    </div>
+    </a>
     <!-- Estructura HTML Contact section -->
 
     <section class="Contact">
@@ -235,7 +255,11 @@
             <p class="Contact-p">Estoy abierto a nuevas oportunidades, colaboraciones y proyectos freelance. Si te
                 gusta lo que ves, hablemos.</p>
             <div class="Contact-data">
-                <a href="mailto:alexrmgraphics@gmail.com" class="Contact-email" title="Escribir un email a Alejandro Rodríguez">alexrmgraphics@gmail.com</a>
+                <!-- El email y su botón para copiarlo, en una fila (hecho con IA, Claude) -->
+                <div class="Contact-mail">
+                    <a href="mailto:alexrmgraphics@gmail.com" class="Contact-email" title="Escribir un email a Alejandro Rodríguez">alexrmgraphics@gmail.com</a>
+                    <button class="Contact-copy" type="button" data-email="alexrmgraphics@gmail.com" title="Copiar el email al portapapeles" aria-live="polite">Copiar</button>
+                </div>
                 <a href="contacto.html" class="Contact-Button" title="Ir a la página de contacto">
                     <span class="Button-span">Escríbeme</span>
                     <span class="Button-icon">

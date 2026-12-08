@@ -182,6 +182,78 @@ button , label{
     }
 }
 
+/* ------------------ Header: trazo verde en los enlaces (hecho con IA, Claude) ------------------ */
+
+/* El enlace es la referencia del trazo; z-index 0 deja el trazo detrás del texto */
+.Header-li a {
+    position: relative;
+    z-index: 0;
+}
+/* Trazo verde detrás del texto, como el resaltado de los proyectos: empieza recogido */
+.Header-li a::after {
+    content: "";
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 0.35em;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .15s ease-in;
+}
+/* Página (o sección) actual: el trazo queda fijo */
+.Header-li a[aria-current]::after {
+    transform: scaleX(1);
+}
+/* Ratón: el trazo crece desde la izquierda y al salir se recoge hacia la derecha */
+@media (hover: hover) {
+    .Header-li a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+        transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+/* Teclado: el mismo trazo marca el enlace con el foco */
+.Header-li a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Movimiento reducido: el trazo aparece sin crecer */
+@media (prefers-reduced-motion: reduce) {
+    .Header-li a::after,
+    .Header-li a:hover::after,
+    .Header-li a:focus-visible::after {
+        transition: none;
+    }
+}
+
+/* ------------------ Foco visible: anillo verde y negro (hecho con IA, Claude) ------------------ */
+/* Solo aparece al navegar con el teclado. El negro se ve sobre fondo claro y el verde sobre fondo oscuro */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: .125rem solid var(--color-primary);
+    outline-offset: .125rem;
+    box-shadow: 0 0 0 .125rem var(--color-black);
+}
+/* El logo y el botón del menú ocupan todo el alto de la cabecera: el anillo rodea el dibujo de dentro para que no se corte arriba */
+.Header-logo:focus-visible,
+.Header-button:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+/* La cabecera siempre es clara: aquí basta el negro */
+.Header-logo:focus-visible .Header-img,
+.Header-button:focus-visible .Header-icon {
+    outline: .125rem solid var(--color-black);
+    outline-offset: .375rem;
+}
+
 /* ------------------ Subheader Style ------------------ */
 
 .Subheader {
@@ -333,6 +405,42 @@ button , label{
 .Info-link {
     text-decoration: underline;
 }
+/* ------------------ Info: botón para copiar el email (hecho con IA, Claude) ------------------ */
+.Info-mail {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+.Info-copy {
+    padding: .25rem .875rem;
+    border: var(--chip-border);
+    border-radius: var(--chip-border-radius);
+    background-color: transparent;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: .875rem;
+    color: var(--color-black);
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+@media (hover: hover) {
+    .Info-copy:hover {
+        background-color: var(--color-black);
+        color: var(--color-white);
+    }
+}
+/* Aviso de copiado: el botón se pone verde unos segundos */
+.Info-copy.is-copied {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-black);
+}
+@media (prefers-reduced-motion: reduce) {
+    .Info-copy {
+        transition: none;
+    }
+}
 .Info-value--location {
     display: flex;
     align-items: center;
@@ -405,6 +513,39 @@ button , label{
     font-weight: 300;
     color: var(--form-text-hover);
 }
+/* ------------------ Formulario: estado del envío tras pulsar enviar (hecho con IA, Claude) ------------------ */
+.Form-status {
+    position: relative;
+    padding-left: 1rem;
+
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-white);
+}
+/* Barra verde a la izquierda para que se lea como un aviso */
+.Form-status::before {
+    content: "";
+    position: absolute;
+    top: .2em;
+    bottom: .2em;
+    left: 0;
+    width: .125rem;
+    background-color: var(--color-primary);
+}
+/* Email del mensaje de error, como enlace */
+.Form-status-link {
+    display: inline;
+    text-decoration: underline;
+}
+/* Campo trampa contra el spam: el reset da display: block a los input y anula el atributo hidden */
+.Form-botcheck {
+    display: none;
+}
+/* Mientras no se ha pulsado "Enviar mensaje" el mensaje está vacío y no ocupa sitio */
+.Form-status:empty {
+    display: none;
+}
 .Form-form {
     flex: 1 0 auto;
     display: flex;
@@ -440,7 +581,6 @@ button , label{
     color: var(--color-white);
     font-weight: 300;
     font-size: 1.25rem;
-    outline: none;
 }
 .Form-input {
     height: 47px;
@@ -477,10 +617,17 @@ button , label{
     min-height: 6rem;
     resize: none;
 }
-.Form-input:focus-visible,
-.Form-select:focus-visible,
-.Form-textarea:focus-visible {
+/* Campo activo: su etiqueta y su línea inferior pasan al verde, sin el anillo de "Foco visible" (hecho con IA, Claude) */
+/* :focus en vez de :focus-visible para que también se marque al hacer clic con el ratón */
+.Form-input:focus,
+.Form-select:focus,
+.Form-textarea:focus {
     border-bottom-color: var(--color-primary);
+    outline: none;
+    box-shadow: none;
+}
+.Form-field:focus-within .Form-label {
+    color: var(--color-primary);
 }
 .Form-footer {
     display: flex;
@@ -499,8 +646,9 @@ button , label{
     height: fit-content;
     padding: 16px 32px;
     border-radius: 100px;
-    background-color: var(--color-grey);
-    color: var(--form-text-hover);
+    /* Verde, como el resto de botones principales: ya no parece deshabilitado (hecho con IA, Claude) */
+    background-color: var(--color-primary);
+    color: var(--color-black);
 
     display: flex;
     align-items: center;
@@ -508,9 +656,31 @@ button , label{
     font-size: 1.125rem;
     font-weight: 700;
 }
+/* Mientras se envía, el cursor indica que está trabajando (hecho con IA, Claude) */
+.Form-submit[aria-disabled="true"] {
+    cursor: progress;
+}
 .Form-submit-icon {
     width: 12px;
     height: 12px;
+}
+
+/* ------------------ Botones: la flecha avanza un poco al pasar el ratón (hecho con IA, Claude) ------------------ */
+.Form-submit-icon {
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+    .Form-submit:hover .Form-submit-icon {
+        transform: translate(.125rem, -.125rem);
+    }
+}
+.Form-submit:focus-visible .Form-submit-icon {
+    transform: translate(.125rem, -.125rem);
+}
+@media (prefers-reduced-motion: reduce) {
+    .Form-submit-icon {
+        transition: none;
+    }
 }
 
 @media (max-width: 650px) {

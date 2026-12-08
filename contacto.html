@@ -1,12 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+<!-- Idioma de la página: español (hecho con IA, Claude) -->
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto | Alejandro Rodríguez</title>
+    <!-- Meta para buscadores y para la vista previa al compartir el enlace (hecho con IA, Claude) -->
+    <meta name="description" content="¿Tienes un proyecto en mente o una propuesta? Escríbeme y te respondo en menos de 24 h. Diseño UX/UI, frontend y branding desde Madrid.">
+    <meta name="author" content="Alejandro Rodríguez">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Alejandro Rodríguez · Portfolio">
+    <meta property="og:title" content="Contacto | Alejandro Rodríguez">
+    <meta property="og:description" content="¿Tienes un proyecto en mente o una propuesta? Escríbeme y te respondo en menos de 24 h. Diseño UX/UI, frontend y branding desde Madrid.">
+    <meta property="og:url" content="https://alexrzmz.github.io/Portfolio/contacto.html">
+    <!-- Imagen provisional: la captura de Inicio, hasta tener compartir-portfolio.jpg (hecho con IA, Claude) -->
+    <meta property="og:image" content="https://alexrzmz.github.io/Portfolio/img/proyectos/portfolio-vista-previa.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Página de inicio del portfolio de Alejandro Rodríguez">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/contacto.css">
     <script src="js/menu.js" defer></script>
+    <!-- Botón para copiar el email (hecho con IA, Claude) -->
+    <script src="js/copiar-email.js" defer></script>
+    <!-- Formulario: lo envía a mi correo con Web3Forms y dice cómo ha ido (hecho con IA, Claude) -->
+    <script src="js/formulario.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -35,6 +55,7 @@
             </svg>
         </button>
         <nav class="Header-nav">
+            <!-- aria-current marca la página actual en el menú (hecho con IA, Claude) -->
             <ul class="Header-ul">
                 <li class="Header-li Header-li--Home"><a href="index.html" title="Ir a la página de inicio">INICIO</a>
                 </li>
@@ -42,7 +63,7 @@
                         title="Ver todos los proyectos">PROYECTOS</a></li>
                 <li class="Header-li Header-li--Sobremi"><a href="sobremi.html"
                         title="Conocer más sobre Alejandro Rodríguez">SOBRE MÍ</a></li>
-                <li class="Header-li Header-li--Contacto"><a href="contacto.html"
+                <li class="Header-li Header-li--Contacto"><a aria-current="page" href="contacto.html"
                         title="Ir a la página de contacto">CONTACTO</a></li>
             </ul>
         </nav>
@@ -82,8 +103,12 @@
                 <div class="Info-data">
                     <div class="Info-item">
                         <p class="Info-label">EMAIL</p>
-                        <a href="mailto:alexrmgraphics@gmail.com" class="Info-link"
-                            title="Escribir un email a Alejandro Rodríguez">alexrmgraphics@gmail.com ↗</a>
+                        <!-- El email y su botón para copiarlo, en una fila (hecho con IA, Claude) -->
+                        <div class="Info-mail">
+                            <a href="mailto:alexrmgraphics@gmail.com" class="Info-link"
+                                title="Escribir un email a Alejandro Rodríguez">alexrmgraphics@gmail.com ↗</a>
+                            <button class="Info-copy" type="button" data-email="alexrmgraphics@gmail.com" title="Copiar el email al portapapeles" aria-live="polite">Copiar</button>
+                        </div>
                     </div>
                     <div class="Info-item">
                         <p class="Info-label">TELÉFONO</p>
@@ -123,7 +148,15 @@
                     <p class="Form-p">Todos los campos marcados son obligatorios.</p>
                 </div>
 
-                <form class="Form-form" action="#" method="post">
+                <!-- El formulario se envía a Web3Forms, que reenvía el mensaje a mi correo; sin JS también funciona (hecho con IA, Claude) -->
+                <form class="Form-form" action="https://api.web3forms.com/submit" method="post">
+                    <!-- Campos ocultos de Web3Forms (hecho con IA, Claude) -->
+                    <!-- La clave es pública a propósito: solo dice a qué correo llega el mensaje -->
+                    <input type="hidden" name="access_key" value="998d5aaf-669e-491c-8f71-b1e4836cda69">
+                    <input type="hidden" name="subject" value="Nuevo mensaje desde el portfolio">
+                    <input type="hidden" name="from_name" value="Portfolio web">
+                    <!-- Campo trampa contra el spam: oculto para las personas, solo lo marcan los robots -->
+                    <input class="Form-botcheck" type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
                     <div class="Form-row">
                         <div class="Form-field">
                             <label class="Form-label" for="nombre">NOMBRE *</label>
@@ -150,7 +183,8 @@
                     </div>
                     <div class="Form-field">
                         <label class="Form-label" for="asunto">MOTIVO *</label>
-                        <select class="Form-select" id="asunto" name="asunto" required>
+                        <!-- autocomplete="off": el navegador no tiene un dato guardado para el motivo (hecho con IA, Claude) -->
+                        <select class="Form-select" id="asunto" name="asunto" required autocomplete="off">
                             <option value="" selected disabled>Selecciona una opción</option>
                             <option value="Proyecto UX/UI">Proyecto UX/UI</option>
                             <option value="Desarrollo Frontend">Desarrollo Frontend</option>
@@ -162,19 +196,26 @@
                     </div>
                     <div class="Form-field Form-field--message">
                         <label class="Form-label" for="mensaje">MENSAJE</label>
-                        <textarea class="Form-textarea" id="mensaje" name="mensaje"
+                        <!-- autocomplete="off": el mensaje se escribe cada vez, no se autorrellena (hecho con IA, Claude) -->
+                        <textarea class="Form-textarea" id="mensaje" name="mensaje" autocomplete="off"
                             placeholder="Cuéntame los detalles de tu proyecto, idea o consulta..."></textarea>
                     </div>
                     <div class="Form-footer">
-                        <p class="Form-legal">Al enviar este formulario aceptas que me ponga en contacto contigo en
-                            relación con
-                            tu solicitud.</p>
-                        <button class="Form-submit" type="submit">
+                        <!-- Texto legal: dice para qué se usan los datos y quién gestiona el envío (hecho con IA, Claude) -->
+                        <p class="Form-legal">Al enviar este formulario aceptas que use tus datos solo para responderte.
+                            El envío se gestiona con Web3Forms.</p>
+                        <!-- title en el botón de envío (hecho con IA, Claude) -->
+                        <button class="Form-submit" type="submit" title="Enviar el formulario de contacto">
                             <span class="Form-submit-text">Enviar mensaje</span>
-                            <img class="Form-submit-icon" src="img/arrow-button.svg" alt=""
-                                loading="lazy" aria-hidden="true">
+                            <!-- Flecha en línea: toma el color del texto del botón, igual que la de "Escríbeme" (hecho con IA, Claude) -->
+                            <svg class="Form-submit-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                viewBox="7.5 7.5 9 9" aria-hidden="true">
+                                <path d="M8 16L16 8M16 12V8H12" fill="none" stroke="currentColor" stroke-width="1.25" />
+                            </svg>
                         </button>
                     </div>
+                    <!-- Estado del envío (enviando, enviado o error): lo escribe formulario.js y role="status" lo anuncia (hecho con IA, Claude) -->
+                    <p class="Form-status" role="status"></p>
                 </form>
             </section>
         </div>
